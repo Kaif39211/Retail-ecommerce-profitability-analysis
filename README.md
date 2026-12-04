@@ -2,8 +2,6 @@
 
 > Where does the money come from, and where does it leak away? An Excel + Python analysis of **15,000 orders** (2023–2025) from a retail and e-commerce business.
 
-**Quick answer:** the business sells a lot, but it keeps only **5.3 cents of profit on every $1 of sales**. The main reason is **discounting**: discounts take away **75% of the gross profit**.
-
 **Contents**
 
 1. [Introduction](#1-introduction)
@@ -21,21 +19,41 @@
 
 ## 1. Introduction
 
-### Business problem
-A retail and e-commerce company sells office supplies, furniture and technology products through three channels (online, retail store, distributor) in 16 US states. Sales look healthy, but management wants to know **how much profit is really made** and **what is reducing it**.
+###  Business Overview (2023–2026)
 
-### Goal of this project
-- Measure real sales and profit (after discounts and shipping).
-- Find which products, regions, customers and discount levels make or lose money.
-- Give clear, practical actions to improve profit.
+| Key Performance Metric | Financial Result |
+|:---|---:|
+| **Total Revenue** | **23 Million** |
+| **Final Net Profit** | **1.2 Million** |
+| **Profit Leakage** | **1.03 Million** |
+
+
+### 🔍 What This Project Investigates
+
+- **Product Profitability:** Which products generate sales but result in negative profits?
+- **Regional Performance:** Which regions contribute the most and least to profitability?
+- **Customer Analysis:** Which customer segments generate sustainable profits?
+- **Discount Impact:** How do excessive discounts affect overall profit margins?
+- **Profit Leakage:** Where and why is the company losing money despite generating substantial revenue?
+
+
+
 
 ### Questions I answer
-1. How much profit does the business really make?
-2. Which categories and sub-categories earn the most, and which lose money?
-3. Do region, customer segment, sales channel or shipping mode make a difference?
-4. What do discounts do to profit?
-5. How do order size and shipping cost affect profit?
-6. What should the business do next?
+
+1) The primary objective of this project is to **analyze actual sales performance and profitability** by calculating net profit after accounting for discounts, shipping costs, and other deductions.
+
+2) The analysis focuses on identifying which **products, regions, customer segments, and discount levels** generate profits and which contribute to financial losses.
+
+3) During **2023–2026**, the company generated approximately **$23 million in total revenue** and achieved a **final net profit of $1.2 million**. However, despite generating substantial revenue, the company lost approximately **$1.03 million in potential profit** due to unprofitable sales and excessive discounting.
+
+4) This project aims to investigate the reasons behind these profitability issues, identify products that generate sales but result in negative profits, and uncover the impact of heavy discounting on the company's financial performance.
+
+**The key question this project aims to answer:**
+
+### 💡 Is the company actually making money, or is it just generating revenue while losing profits?
+
+
 
 ### Project at a glance
 
