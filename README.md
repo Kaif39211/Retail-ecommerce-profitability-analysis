@@ -51,7 +51,7 @@
 
 **The key question this project aims to answer:**
 
-### 💡 Is the company actually making money, or is it just generating revenue while losing profits?
+###  Is the company actually making money, or is it just generating revenue while losing profits?
 
 
 
@@ -87,25 +87,42 @@
 ```text
 retail-ecommerce-sales-profitability/
 ├── data/
-│   └── retail_ecommerce_sales_profitability.xlsx   # the workbook (5 sheets)
-├── images/                                          # all charts used in this README
+│   └── retail_ecommerce_sales_profitability.xlsx   
+├── images/                                          
 │   ├── p1_profit_fix.png
 │   ├── p2_yearly_trend.png
 │   └── ...
 ├── analysis/
-│   └── generate_charts.py                           # rebuilds every chart from the workbook
+│   └── generate_charts.py                          
 └── README.md
 ```
 
-### Workbook layout (what each sheet does)
+### Workbook Layout
 
-| Sheet | Visible? | Purpose |
-|---|---|---|
-| `Raw sales Data` | Yes | Original data. Its profit column was calculated with the old (wrong) formula. |
-| `Retail & E Commerce Sales Data` | Yes | **Main analysis table (`Table1`)** with calculated columns and the corrected profit formula. |
-| `Sheet1` | Hidden | PivotTable: sales and profit by shipping mode. |
-| `Sheet4` | Hidden | PivotTable: sales and profit by region and customer segment. |
-| `Dashboard` | Yes | PivotTables, two bar charts and slicers (Year, Region). |
+| Sheet | Visible | Purpose |
+| :--- | :---: | :--- |
+| `Raw sales Data` | Yes | Original dataset. Its profit column was calculated using the old (incorrect) formula. |
+| `Retail & E Commerce Sales Data` | Yes | **Main analysis table** with calculated columns and the corrected profit formula. |
+| `Pivot_Shipping_Mode` *(replace with actual tab name)* | Hidden | PivotTable: sales and profit by shipping mode. |
+| `Pivot_Region_Segment` *(replace with actual tab name)* | Hidden | PivotTable: sales and profit by region and customer segment. |
+
+<details>
+<summary><strong>Preview: Main Analysis Table (<code>Retail & E Commerce Sales Data</code>)</strong></summary>
+<br>
+<img width="1893" height="750" alt="Main analysis table" src="https://github.com/user-attachments/assets/be7dc513-6636-4100-bf2c-5af13af6c893" />
+</details>
+
+<details>
+<summary><strong>Preview: PivotTable — Sales & Profit by Shipping Mode</strong></summary>
+<br>
+<img width="992" height="458" alt="PivotTable showing sales and profit by shipping mode" src="https://github.com/user-attachments/assets/eba92b2b-2a03-4ec0-b600-3befaf94f14b" />
+</details>
+
+<details>
+<summary><strong>Preview: PivotTable — Sales & Profit by Region & Customer Segment</strong></summary>
+<br>
+<img width="289" height="150" alt="PivotTable showing sales and profit by region and customer segment" src="https://github.com/user-attachments/assets/eee300d4-300e-4ddb-ba3e-9d51bf4bbc81" />
+</details>
 
 ### Data flow
 
@@ -212,8 +229,6 @@ python analysis/generate_charts.py data/retail_ecommerce_sales_profitability.xls
 
 I recalculated every formula column from its inputs. The profit column in the raw sheet did not match the real cost of the goods sold.
 
-![Profit raw vs corrected](images/p1_profit_fix.png)
-
 **What it means:** the real net margin is **5.3%**, not 57.6%. Everything below uses the corrected figure.
 
 ---
@@ -222,7 +237,8 @@ I recalculated every formula column from its inputs. The profit column in the ra
 
 **Goal:** see how the business changes by year and month.
 
-![Yearly trend](images/p2_yearly_trend.png)
+<img width="333" height="413" alt="image" src="https://github.com/user-attachments/assets/94597239-0f5b-48dc-985b-becce7b10e4a" />
+
 
 | Year | Orders | Sales | Net profit | Net margin |
 |---|---:|---:|---:|---:|
@@ -232,7 +248,6 @@ I recalculated every formula column from its inputs. The profit column in the ra
 
 Sales drop 96% while the number of orders stays flat. The reason is **product mix**: in 2023 customers mostly buy expensive Copiers, Machines and Phones; from 2024 most orders are cheap Office Supplies (for example, Copiers: 877 orders in 2023 vs 79 in 2025).
 
-![Monthly orders](images/p2_monthly_orders.png)
 
 **What it means:**
 - The yearly sales drop is a **mix effect**, not proof of falling demand. It should be checked with the data owner.
@@ -245,7 +260,8 @@ Sales drop 96% while the number of orders stays flat. The reason is **product mi
 
 **Goal:** find which products make or lose money.
 
-![Category performance](images/p3_category.png)
+<img width="518" height="555" alt="image" src="https://github.com/user-attachments/assets/1452f54c-3750-4d6e-978c-537d28437ebe" />
+
 
 | Category | Orders | Sales | Net profit | Net margin |
 |---|---:|---:|---:|---:|
@@ -253,7 +269,6 @@ Sales drop 96% while the number of orders stays flat. The reason is **product mi
 | Furniture | 3,634 | $4.69M | −$0.20M | −4.3% |
 | Office Supplies | 7,867 | $0.80M | $0.15M | 19.2% |
 
-![Sub-category profit](images/p3_subcategory.png)
 
 **What it means:**
 - Technology is 76% of sales and more than 100% of profit.
@@ -266,7 +281,6 @@ Sales drop 96% while the number of orders stays flat. The reason is **product mi
 
 **Goal:** check whether *where* or *to whom* the company sells explains the profit.
 
-![Margins by dimension](images/p4_margin_by_dimension.png)
 
 **What it means:** every group sits in a narrow **4.5%–6.5%** band. Central (6.5%) and Same Day shipping (6.5%) are slightly better; Home Office (4.5%) and Retail Store (4.8%) are slightly weaker. **Profit depends on what is sold and at what discount, not on geography or customer type.**
 
@@ -276,7 +290,8 @@ Sales drop 96% while the number of orders stays flat. The reason is **product mi
 
 **Goal:** understand what discounts do to profit.
 
-![Margin by discount level](images/p5_discount_margin.png)
+<img width="578" height="86" alt="image" src="https://github.com/user-attachments/assets/76f07f44-7cfc-48a7-a4dc-3b7e3cf2e8c9" />
+
 
 | Discount band | Orders | Net profit | Net margin | Orders that lose money |
 |---|---:|---:|---:|---:|
@@ -294,7 +309,6 @@ Sales drop 96% while the number of orders stays flat. The reason is **product mi
 
 **Goal:** see how shipping affects small and large orders.
 
-![Order size and shipping](images/p6_order_size_shipping.png)
 
 | Order value | Orders | Shipping as % of sales | Net margin | Orders that lose money |
 |---|---:|---:|---:|---:|
@@ -321,12 +335,6 @@ Sales drop 96% while the number of orders stays flat. The reason is **product mi
 | 7 | **Balanced channels** | Online is 50% of sales and has the best channel margin (5.7%). Customers buy often: about 11 orders per customer. |
 | 8 | **Clean data structure** | No missing values, no duplicate orders, unique IDs, consistent customer and product names. |
 
-![Top sub-categories](images/pros_1_top_subcategories.png)
-
-![Profit by discount band](images/pros_2_low_discount_profit.png)
-
-![Profit by state](images/pros_3_all_states_profitable.png)
-
 ---
 
 ## 7. Cons: What Hurts Profit
@@ -339,17 +347,7 @@ Sales drop 96% while the number of orders stays flat. The reason is **product mi
 | 4 | **Small orders are not worth shipping** | Orders under $50 are 28% of orders but 0.4% of sales and **46% of all losing orders**. |
 | 5 | **Profit is falling** | 2025 ends with a loss of $108K (−14.6%). Discounts ($235K) are bigger than gross profit ($200K), and 76% of orders lose money. |
 | 6 | **Concentration risk** | Technology is 76% of sales. The top 10% of products (19) make 71% of sales. 68 of 190 products lose money overall (−$343K), and 423 of 1,364 customers (31%) have a negative total profit. |
-| 7 | **Reporting problems** | Wrong profit formula, stale Dashboard, margin summed instead of averaged, `After_disc_price` bug (see [data quality checks](#data-quality-checks)). |
 
-![Profit waterfall](images/cons_1_profit_waterfall.png)
-
-![Loss-making orders](images/cons_2_loss_orders.png)
-
-![Furniture economics](images/cons_3_furniture_economics.png)
-
-![Small orders](images/cons_4_small_orders.png)
-
-![Yearly profitability](images/cons_5_yearly_profitability.png)
 
 ---
 
@@ -365,7 +363,6 @@ Sales drop 96% while the number of orders stays flat. The reason is **product mi
 | **Concentration** | Grow high-margin lines (Storage, Accessories, Supplies, Phones). Review the 68 products that lose money. | Less dependence on Copiers and Machines |
 | **Data and reporting** | See the list below. | Dashboard shows the real numbers |
 
-![Discount cap what-if](images/fix_discount_cap_whatif.png)
 
 > **Important:** this is a simulation. It keeps the same 15,000 orders and changes only the discount. If some customers buy less at a smaller discount, the real gain will be lower. Phase 5 suggests the risk is limited, because quantity per order does not rise with discount, but the data cannot show whether discounts bring *more orders*. Test the cap on one region or category first.
 
