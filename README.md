@@ -131,7 +131,6 @@ flowchart LR
     A[Raw sales data<br/>15,000 orders] --> B[Clean and validate<br/>Excel Table + Power Query]
     B --> C[PivotTables<br/>and slicers]
     C --> D[Excel Dashboard]
-    B --> E[Python script<br/>README charts]
     D --> F[Insights and<br/>recommendations]
     E --> F
 ```
